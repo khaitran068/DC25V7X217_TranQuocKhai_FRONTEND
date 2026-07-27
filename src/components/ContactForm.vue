@@ -52,17 +52,24 @@
       <ErrorMessage name="phone" class="error-feedback" />
     </div>
 
-    <div class="form-group form-check">
-      <input
-        name="favorite"
-        type="checkbox"
-        class="form-check-input"
-        v-model="contactLocal.favorite"
-      />
-
-      <label for="favorite" class="form-check-label">
-        <strong>Liên hệ yêu thích</strong>
+    <div class="form-group">
+      <label>
+        <strong>Sở thích</strong>
       </label>
+
+      <div v-for="hobby in hobbies" :key="hobby" class="form-check">
+        <input
+          :id="hobby"
+          type="checkbox"
+          class="form-check-input"
+          :value="hobby"
+          v-model="contactLocal.favorite"
+        />
+
+        <label :for="hobby" class="form-check-label">
+          {{ hobby }}
+        </label>
+      </div>
     </div>
 
     <div class="form-group">
@@ -127,7 +134,15 @@ export default {
     return {
       contactLocal: {
         ...this.contact,
+
+        // Nếu contact cũ chưa có favorite
+        // thì dùng mảng rỗng
+        favorite: Array.isArray(this.contact.favorite)
+          ? [...this.contact.favorite]
+          : [],
       },
+
+      hobbies: ["Thể thao", "Xem phim", "Cà phê", "Du lịch"],
 
       contactFormSchema,
     };
